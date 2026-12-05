@@ -42,9 +42,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Constraint solvers', detail: 'Sudoku, scheduling and SAT solvers search choices and backtrack on conflict.' },
-    { title: 'Regex engines', detail: 'Try one way to match; on failure, back up and try another.' },
-    { title: 'Game AI', detail: 'Search moves in puzzles and board games.' },
+    { title: "Constraint solvers", detail: "Sudoku solvers, timetable schedulers and SAT solvers assign values one at a time. When an assignment breaks a rule, they undo the last choice and try the next one. Good pruning cuts the search from impossible to instant." },
+    { title: "Regex engines", detail: "Python's re module matches patterns like a.*b by trying one way to match and backing up on failure. This is why some patterns become very slow on certain inputs (catastrophic backtracking). Knowing this helps you write safer regexes." },
+    { title: "Game AI and puzzles", detail: "Chess engines and puzzle solvers try a move, explore what follows, then undo it and try another. Minimax is backtracking over game moves with scores. Pruning (alpha-beta) skips branches that cannot be better." },
+    { title: "Test and config generation", detail: "Tools that generate all combinations of settings (browser x OS x language) enumerate them with backtracking. Constraints like \"Safari only on macOS\" prune invalid combos early. Compilers use similar search for instruction selection and register allocation." },
   ],
 
   visualization: {

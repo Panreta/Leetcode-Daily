@@ -47,9 +47,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Garbage collection', detail: 'Mark phase: follow pointers from roots to find live objects.' },
-    { title: 'File system tools', detail: 'find, du and rm -r walk directories depth-first.' },
-    { title: 'Paint bucket tool', detail: 'Flood fill colors every connected pixel.' },
+    { title: "Garbage collection", detail: "Python, Java and JavaScript free memory that is no longer reachable. The mark phase does a DFS from roots (global and local variables) and marks every object it reaches. Anything left unmarked is garbage and is freed." },
+    { title: "File system tools", detail: "find, du and rm -r walk a directory tree depth-first: go into a folder, finish everything inside, then move on. Python's os.walk does the same. DFS fits trees naturally and only needs memory for the current path." },
+    { title: "Paint bucket and flood fill", detail: "The paint bucket in image editors recolors every connected pixel of the same color. It is DFS (or BFS) on the pixel grid, the same as Number of Islands. Games use it to find connected regions of a map." },
+    { title: "Dependency and deadlock checks", detail: "Compilers detect circular imports and databases detect deadlocks by looking for cycles. DFS marks nodes as \"in progress\" while exploring; reaching an in-progress node again means a cycle. This is also how a topological order can be built." },
   ],
 
   visualization: {

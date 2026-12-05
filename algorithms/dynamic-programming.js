@@ -49,9 +49,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'diff & spell check', detail: 'Edit distance and LCS find the smallest change between two texts.' },
-    { title: 'Bioinformatics', detail: 'DNA sequence alignment (Needleman-Wunsch).' },
-    { title: 'Routing & planning', detail: 'Bellman-Ford shortest paths, resource allocation, knapsack budgets.' },
+    { title: "diff and spell check", detail: "Edit distance counts the fewest inserts, deletes and replacements to turn one word into another. Spell checkers suggest words with a small edit distance. diff tools use Longest Common Subsequence to show what changed between files." },
+    { title: "Bioinformatics", detail: "Comparing DNA or protein sequences means aligning them with gaps and mismatches. Needleman-Wunsch and Smith-Waterman fill a 2D DP table, just like Edit Distance. These are the base of tools used to study genes and viruses." },
+    { title: "Routing and shortest paths", detail: "Bellman-Ford finds shortest paths by improving distances using shorter paths with fewer edges, a DP over path length. Internet routing protocols like RIP are built on it. Floyd-Warshall is a DP that gives all-pairs shortest paths." },
+    { title: "Resource allocation", detail: "Choosing which tasks, ads or packages fit a budget for the most value is the knapsack problem. DP over \"items so far, budget left\" finds the best choice. It is used in ad bidding, cloud cost planning and cargo loading." },
   ],
 
   visualization: {

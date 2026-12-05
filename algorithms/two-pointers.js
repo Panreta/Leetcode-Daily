@@ -42,9 +42,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Merge step of merge sort', detail: 'One pointer per sorted half, take the smaller value each time.' },
-    { title: 'Database merge join', detail: 'Joins two sorted tables by walking both in one pass.' },
-    { title: 'diff / version control', detail: 'Walks two files line by line to line up matching parts.' },
+    { title: "Merge step of merge sort", detail: "Merge sort splits a list, sorts each half, then merges them. The merge keeps one pointer in each sorted half and copies the smaller value each step. Two sorted lists become one in a single pass." },
+    { title: "Database merge join", detail: "When two tables are both sorted by the join key, the database walks them side by side. If the left key is smaller, it moves the left pointer; if the right is smaller, it moves the right; if equal, it outputs a match. No nested loop over both tables." },
+    { title: "diff and version control", detail: "Tools like git diff line up two versions of a file. Pointers move through both files and stay together on matching lines. Where they split apart, you see added or deleted lines." },
+    { title: "In-place data cleaning", detail: "Removing bad records from a big array without extra memory uses a slow writer pointer and a fast reader pointer. The reader checks every item; the writer only advances for items you keep. This is how many libraries filter or deduplicate in place." },
   ],
 
   visualization: {

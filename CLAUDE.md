@@ -35,7 +35,10 @@ algorithms/<id>.js         one file per algorithm: all of its content + visualiz
   The user will add their own notes, so keep content tight rather than exhaustive.
 - **All code is Python** (Python 3, standard library only: `collections`, `heapq`, `functools`, …).
 - Problem notes are one short line: the key trick, not the full solution.
-- Applications name a real system/tool and say in one line how the algorithm is used there.
+- Applications: about 4 per algorithm. Each names a real system/tool and explains in 2–3 sentences
+  what problem it solves there and how the algorithm does it (not just a one-line mention).
+- Every problem must link to the real LeetCode page. Before adding one, confirm the number and URL slug match
+  (e.g. via LeetCode's GraphQL `question(titleSlug)` → `questionFrontendId`); set `slug` if it differs from the title.
 
 ## Adding a new algorithm
 
@@ -80,7 +83,7 @@ If a new kind of picture is needed (e.g. binary tree, linked list), add a render
 
 ## Edit mode (in the browser)
 
-The ✎ Edit button makes all text editable (definition, signals, template, problems, applications).
+The Read / ✎ Edit switch in the top bar picks the mode (remembered in `localStorage` key `lc-patterns:mode`). Edit mode makes all text editable (definition, signals, template, problems, applications).
 Edits are saved to `localStorage` only (key `lc-patterns:edits`), not to files.
 "Export .js" downloads the page as `algorithms/<id>.js`; the user replaces the repo file with it to make the edit permanent.
 "+ New algorithm" creates a browser-only page; export it and add it to `manifest.js`.

@@ -46,9 +46,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Social networks', detail: '"People you may know" = friends at distance 2.' },
-    { title: 'Web crawlers', detail: 'Visit pages link by link, nearest first.' },
-    { title: 'Network routing', detail: 'Finding the fewest hops between two machines.' },
+    { title: "Social networks", detail: "\"People you may know\" looks at friends of your friends: nodes at distance 2. BFS from your profile finds them level by level. LinkedIn's 1st, 2nd and 3rd degree connections are BFS levels." },
+    { title: "Web crawlers", detail: "A crawler starts from seed pages, puts their links in a queue, and visits pages in that order. BFS reaches pages close to the seeds first, which tend to be the important ones. A visited set stops it from fetching the same page twice." },
+    { title: "Network routing and broadcasting", detail: "Finding the fewest hops between two machines is BFS on the network graph. Broadcast protocols flood a message to neighbors, then their neighbors, in BFS order. Peer-to-peer systems use this to find who has a file." },
+    { title: "Game and robot pathfinding", detail: "On a grid map where each move costs the same, BFS from the player finds the shortest path to any target. Running BFS from the target gives every cell its distance, so many enemies can chase the player cheaply. A* builds on this idea with a distance estimate." },
   ],
 
   visualization: {

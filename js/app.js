@@ -88,6 +88,7 @@
   }
 
   const slugify = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  const lcUrl = (p) => `https://leetcode.com/problems/${esc(p.slug || slugify(p.title))}/`;
 
   function highlight(code) {
     if (window.hljs) return hljs.highlight(code, { language: 'python' }).value;
@@ -107,8 +108,8 @@
       <tr>
         <td class="num" ${ed(`problems.${i}.num`)}>${esc(p.num)}</td>
         <td>${editing
-          ? `<span ${ed(`problems.${i}.title`)}>${esc(p.title)}</span>`
-          : `<a href="https://leetcode.com/problems/${esc(p.slug || slugify(p.title))}/" target="_blank" rel="noopener">${esc(p.title)}</a>`}</td>
+          ? `<span ${ed(`problems.${i}.title`)}>${esc(p.title)}</span> <a class="ext" href="${lcUrl(p)}" target="_blank" rel="noopener" title="Open on LeetCode">↗</a>`
+          : `<a class="lc-link" href="${lcUrl(p)}" target="_blank" rel="noopener" title="Open on LeetCode">${esc(p.title)}<span class="ext">↗</span></a>`}</td>
         ${editing ? `<td style="font-family: var(--mono); font-size: 12px" ${ed(`problems.${i}.slug`)}>${esc(p.slug || '')}</td>` : ''}
         <td><span class="diff ${esc(p.difficulty)}" ${ed(`problems.${i}.difficulty`)}>${esc(p.difficulty)}</span></td>
         <td class="note"><span ${ed(`problems.${i}.note`)}>${esc(p.note)}</span>${rowBtns(`problems.${i}`)}</td>
@@ -325,8 +326,8 @@
   function setEditing(on) {
     editing = on;
     document.body.classList.toggle('editing', on);
-    $('#edit-btn').classList.toggle('on', on);
-    $('#edit-btn').textContent = on ? '✓ Done' : '✎ Edit';
+    document.querySelectorAll('.mode-toggle button').forEach((b) => b.classList.toggle('on', (b.dataset.mode === 'edit') === on));
+    try { localStorage.setItem('lc-patterns:mode', on ? 'edit' : 'read'); } catch {}
     route();
   }
 
@@ -369,13 +370,16 @@
     $('#new-btn').onclick = newAlgorithm;
     $('#reset-btn').onclick = resetCurrent;
 
-    $('#edit-btn').onclick = () => setEditing(!editing);
+    document.querySelectorAll('.mode-toggle button').forEach((b) => {
+      b.onclick = () => setEditing(b.dataset.mode === 'edit');
+    });
+    try { editing = localStorage.getItem('lc-patterns:mode') === 'edit'; } catch {}
     $('#menu-btn').onclick = () => $('#sidebar').classList.toggle('open');
     $('#search').oninput = (e) => renderNav(e.target.value);
     $('#main').addEventListener('input', onEditInput);
     $('#main').addEventListener('click', onEditClick);
     window.addEventListener('hashchange', route);
-    route();
+    setEditing(editing);
   }
 
   boot();

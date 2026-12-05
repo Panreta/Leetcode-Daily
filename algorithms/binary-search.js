@@ -51,9 +51,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'git bisect', detail: 'Finds the commit that introduced a bug in log(n) test runs.' },
-    { title: 'Database B-tree indexes', detail: 'Each node is searched with binary search to find a row.' },
-    { title: 'Standard libraries', detail: "Python's bisect module, C++ lower_bound, Java Arrays.binarySearch." },
+    { title: "git bisect", detail: "When a bug appears somewhere in 1,000 commits, git bisect checks out the middle commit and asks if it is good or bad. Each answer throws away half the range. About 10 tests find the exact commit that broke things." },
+    { title: "Database B-tree indexes", detail: "Most database indexes are B-trees: wide trees whose nodes hold sorted keys. Inside each node the database binary-searches to pick the next child. A lookup among millions of rows touches only a few nodes." },
+    { title: "Standard libraries", detail: "Python's bisect module, C++ lower_bound and Java's Arrays.binarySearch are all binary search. They are used to insert into sorted lists, find ranges and look up versions. Knowing the exact lo/hi rules helps you avoid off-by-one bugs when using them." },
+    { title: "Tuning a number that works", detail: "Many engineering questions are \"find the smallest value that passes\": the lowest timeout that avoids errors, the fewest servers that handle the load, the right batch size. If passing is monotonic, binary search on the value finds it in a few trials instead of trying every option." },
   ],
 
   visualization: {

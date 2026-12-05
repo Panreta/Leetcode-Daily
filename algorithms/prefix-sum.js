@@ -37,9 +37,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Summed-area tables', detail: 'Image processing gets any rectangle sum in O(1) (blur, face detection).' },
-    { title: 'Analytics', detail: 'Cumulative revenue lets you answer "sales between two dates" instantly.' },
-    { title: 'Fenwick / segment trees', detail: 'The same idea, extended to allow updates.' },
+    { title: "Summed-area tables in images", detail: "A 2D prefix sum of pixel values lets you get the total brightness of any rectangle with 4 lookups. Face detection (Viola-Jones) checks thousands of rectangles per image this way. Box blur filters use the same trick to run in constant time per pixel." },
+    { title: "Analytics and reporting", detail: "Storing cumulative totals, like revenue up to each day, turns \"sales between March 3 and June 10\" into one subtraction. Data warehouses precompute these running totals. Queries stay fast no matter how long the date range is." },
+    { title: "Fenwick and segment trees", detail: "Plain prefix sums break when values change, since one update shifts every later sum. Fenwick trees store partial prefix sums so both updates and range queries take O(log n). They are used in leaderboards, counting inversions and competitive programming." },
+    { title: "Memory allocators and layout", detail: "To place items of different sizes one after another, each item's start offset is the prefix sum of the sizes before it. Compilers lay out struct fields and GPUs assign output positions this way. On GPUs this is the parallel \"scan\" operation." },
   ],
 
   visualization: {

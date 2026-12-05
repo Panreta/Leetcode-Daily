@@ -48,9 +48,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Build systems', detail: 'Make, Bazel and webpack compile dependencies before the files that use them.' },
-    { title: 'Package managers', detail: 'pip and npm install dependencies in a valid order.' },
-    { title: 'Task schedulers', detail: 'Airflow and CI pipelines run jobs as a DAG.' },
+    { title: "Build systems", detail: "Make, Bazel and webpack must compile a file's dependencies before the file itself. They build a graph of \"needs\" edges and topologically sort it. Nodes with in-degree 0 at the same time can even be built in parallel." },
+    { title: "Package managers", detail: "pip, npm and apt install packages so every dependency is installed first. A topological sort of the dependency graph gives that order. If the sort fails, there is a circular dependency and the tool reports an error." },
+    { title: "Workflow and CI pipelines", detail: "Airflow, GitHub Actions and data pipelines describe jobs as a DAG: test runs after build, deploy after test. The scheduler runs a job once all its parents finish, which is Kahn's algorithm in real time." },
+    { title: "Spreadsheets", detail: "When you change a cell, Excel must recalculate every formula that depends on it, in the right order. It keeps a dependency graph of cells and recalculates in topological order. A cycle shows up as a \"circular reference\" warning." },
   ],
 
   visualization: {

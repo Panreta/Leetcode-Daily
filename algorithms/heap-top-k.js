@@ -39,9 +39,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'OS schedulers', detail: 'Pick the highest-priority task to run next.' },
-    { title: "Dijkstra's shortest path", detail: 'Priority queue gives the closest unvisited node.' },
-    { title: 'Timers & event loops', detail: 'The next timer to fire is the min of a heap of deadlines.' },
+    { title: "Operating system schedulers", detail: "The OS keeps ready tasks in a priority queue and always runs the most urgent one next. A heap gives that task in O(1) and inserts new tasks in O(log n). Network routers schedule packets with priority queues the same way." },
+    { title: "Dijkstra's shortest path", detail: "Map apps find routes by always expanding the closest unvisited place. A min-heap ordered by distance gives that place quickly. Without the heap, each step would scan every node." },
+    { title: "Timers and event loops", detail: "Python's asyncio, Node.js and game engines keep pending timers in a min-heap ordered by deadline. The loop peeks at the top to know how long it can sleep. Adding a timer is O(log n) even with thousands waiting." },
+    { title: "Top-K in big data", detail: "\"Top 10 trending searches\" from billions of events cannot sort everything. Each machine keeps a min-heap of size 10 over its data, then the small heaps are merged. Memory stays O(k) no matter how large the input is." },
   ],
 
   visualization: {

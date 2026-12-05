@@ -50,9 +50,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Network connectivity', detail: 'Are two computers on the same network after links are added?' },
-    { title: 'Image segmentation', detail: 'Group neighboring pixels with similar color into regions.' },
-    { title: "Kruskal's algorithm", detail: 'Builds the cheapest network (cables, roads) without loops.' },
+    { title: "Network connectivity", detail: "As cables or links are added, union-find tracks which machines can reach each other. Each link is a union; \"can A talk to B?\" is find(A) == find(B). Both are nearly O(1), so it scales to millions of links." },
+    { title: "Image segmentation", detail: "To split an image into regions, neighboring pixels with similar color are unioned into the same set. Each final set is one region, like sky or road. Labeling connected components in medical and satellite images works this way." },
+    { title: "Kruskal's minimum spanning tree", detail: "To connect all cities with the cheapest total cable, sort possible links by cost and add each one unless it makes a loop. Union-find checks for the loop: if both ends already share a root, skip it. Used in network design and clustering." },
+    { title: "Account and identity merging", detail: "If two accounts share an email or phone number, they likely belong to the same person. Unioning accounts on shared fields groups them into people. Fraud detection and CRM systems use this to link records." },
   ],
 
   visualization: {

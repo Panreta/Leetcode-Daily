@@ -47,9 +47,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Huffman coding', detail: 'Compression (ZIP, JPEG) merges the two rarest symbols first.' },
-    { title: "Dijkstra & Prim", detail: 'Always expand the closest node / cheapest edge.' },
-    { title: 'Scheduling', detail: 'Meeting rooms and CPU jobs: pick the one that finishes earliest.' },
+    { title: "Huffman coding", detail: "Compression formats like ZIP and JPEG give short codes to common symbols and long codes to rare ones. Huffman's algorithm repeatedly merges the two rarest symbols, a greedy choice that is proven optimal. It uses a heap to find those two quickly." },
+    { title: "Dijkstra's and Prim's algorithms", detail: "Dijkstra always finalizes the closest unvisited node; Prim always adds the cheapest edge to the growing tree. Both are greedy and both are proven correct. Map navigation and network design rely on them." },
+    { title: "Scheduling", detail: "To fit the most meetings in one room, always pick the meeting that ends earliest. This greedy rule is optimal and is used in calendar and booking systems. CPU schedulers use \"shortest job first\" to reduce average waiting time." },
+    { title: "Making change and load balancing", detail: "Cash systems give change using the largest coin first, which is optimal for normal currencies. Load balancers send each new request to the least busy server. Both are fast greedy rules that are good enough in practice." },
   ],
 
   visualization: {

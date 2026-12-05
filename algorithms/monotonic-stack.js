@@ -38,9 +38,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Stock analysis', detail: 'Span of days a price stayed below today\'s price.' },
-    { title: 'Compilers & parsers', detail: 'Operator-precedence parsing pops operators with higher priority.' },
-    { title: 'Skyline / UI layout', detail: 'Finding which buildings or elements are visible from one side.' },
+    { title: "Stock and time-series analysis", detail: "The stock span is how many consecutive days before today the price was lower or equal. A monotonic stack of earlier prices answers it for every day in one pass. The same idea finds \"next higher reading\" in sensor data." },
+    { title: "Expression parsing", detail: "Calculators and compilers convert 3 + 4 * 2 into the right order using a stack of operators. Before pushing a new operator, they pop operators with higher or equal priority. The stack stays ordered by priority, like a monotonic stack." },
+    { title: "Skyline and visibility", detail: "To find which buildings are visible from the left, keep a stack of increasingly tall buildings. A new tall building pops every shorter one it hides. Games and map renderers use this to skip drawing hidden objects." },
+    { title: "Largest rectangle in data", detail: "Finding the largest empty rectangle in a grid (for placing a UI element or a warehouse item) reduces to the largest rectangle in a histogram per row. The monotonic stack solves each row in O(n). Image processing uses this to find the biggest blank region." },
   ],
 
   visualization: {

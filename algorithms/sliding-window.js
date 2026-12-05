@@ -39,9 +39,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'TCP flow control', detail: 'The sender may have only a window of unacknowledged bytes in flight.' },
-    { title: 'Rate limiting', detail: 'Count requests in the last N seconds to block abusive clients.' },
-    { title: 'Streaming metrics', detail: 'Moving averages and "errors in the last 5 minutes" dashboards.' },
+    { title: "TCP flow control", detail: "TCP lets a sender have only a window of bytes sent but not yet acknowledged. When an acknowledgment arrives, the left edge moves forward and new bytes can be sent on the right. The window size adapts so a fast sender does not flood a slow receiver." },
+    { title: "Rate limiting", detail: "APIs block clients that send too many requests, for example more than 100 per minute. A sliding window keeps the timestamps of recent requests and drops ones older than 60 seconds from the left. If the window still holds 100 entries, the new request is rejected." },
+    { title: "Streaming metrics", detail: "Dashboards show values like average latency over the last 5 minutes. Each new data point enters on the right, expired points leave on the left, and a running sum is updated instead of recomputed. This keeps live charts cheap even with millions of events." },
+    { title: "Data compression (LZ77)", detail: "ZIP and gzip look back over a window of recent text, for example the last 32 KB, for repeated phrases. A repeat is stored as \"go back N characters and copy M\" instead of the text itself. The window slides forward as the file is read." },
   ],
 
   visualization: {

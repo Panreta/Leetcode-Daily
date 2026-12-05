@@ -37,9 +37,10 @@ registerAlgorithm({
   ],
 
   applications: [
-    { title: 'Caches', detail: 'Redis, Memcached and browser caches look up results by key.' },
-    { title: 'Database indexes', detail: 'Hash indexes find rows by exact key without scanning.' },
-    { title: 'Compilers', detail: 'Symbol tables map variable names to their types and addresses.' },
+    { title: "Caches", detail: "Redis, Memcached and browser caches store results by key, like a URL or user ID. Looking up a key is O(1) on average, so a cache hit is much faster than recomputing or querying a database. Python's @lru_cache is a hash map plus an eviction order." },
+    { title: "Database hash indexes and joins", detail: "A hash index maps a key to the rows that contain it, so exact-match lookups skip scanning the table. A hash join builds a hash map from the smaller table, then probes it for each row of the larger one. This is the same idea as Two Sum." },
+    { title: "Compilers and interpreters", detail: "A symbol table maps each variable or function name to its type, scope and memory location. Python itself stores object attributes and module globals in dicts. Every name lookup in your program is a hash map lookup." },
+    { title: "Deduplication", detail: "Backup tools and storage systems hash each file or block and keep a map from hash to stored copy. If the hash is already in the map, the data is a duplicate and only a reference is saved. Git stores every object by its hash for the same reason." },
   ],
 
   visualization: {

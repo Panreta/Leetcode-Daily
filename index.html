@@ -13,7 +13,10 @@
     <button class="icon-btn menu-btn" id="menu-btn" aria-label="Toggle menu">☰</button>
     <a href="#/" class="brand">LeetCode Patterns</a>
     <div class="topbar-actions">
-      <button class="btn" id="edit-btn" title="Make text on this page editable">✎ Edit</button>
+      <div class="mode-toggle" role="group" aria-label="Page mode">
+        <button data-mode="read" class="on" title="Read the page">Read</button>
+        <button data-mode="edit" title="Make text on this page editable">✎ Edit</button>
+      </div>
       <button class="icon-btn" id="theme-btn" aria-label="Toggle theme">◐</button>
     </div>
   </header>
